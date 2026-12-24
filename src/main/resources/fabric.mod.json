@@ -1,0 +1,25 @@
+{
+    "schemaVersion": 1,
+    "id": "armortweaks",
+    "name": "Armor Tweaks",
+    "version": "${version}",
+    "description": "Fades or hides worn armor, with a button for it in the inventory.",
+    "authors": [
+        "simply-sunny"
+    ],
+    "license": "MIT",
+    "environment": "client",
+    "entrypoints": {
+        "client": [
+            "mix.armortweaks.ArmorTweaks"
+        ]
+    },
+    "mixins": [
+        "armortweaks.mixins.json"
+    ],
+    "depends": {
+        "minecraft": "${minecraft}",
+        "fabricloader": ">=${loader}",
+        "oneconfigv1": ">=${oneconfig}"
+    }
+}

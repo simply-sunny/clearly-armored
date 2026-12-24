@@ -1,0 +1,107 @@
+package mix.armortweaks.mixin;
+
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import mix.armortweaks.ArmorFade;
+//? if >=1.21.11 {
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+//?} else if >=1.21.1 {
+/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.At;
+*///?} else {
+/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import net.minecraft.client.render.entity.layer.AbstractArmorLayer;
+import net.minecraft.client.render.platform.GlStateManager;
+import net.minecraft.entity.living.LivingEntity;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+*///?}
+import org.spongepowered.asm.mixin.Mixin;
+
+//? if >=1.21.1 {
+@Mixin(HumanoidArmorLayer.class)
+//?} else
+/*@Mixin(AbstractArmorLayer.class)*/
+abstract class ArmorLayerMixin {
+    //? if >=1.21.11 {
+    @WrapMethod(method = "submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/HumanoidRenderState;FF)V")
+    private void armortweaks$fade(PoseStack pose, SubmitNodeCollector collector, int light, HumanoidRenderState state, float yRot, float xRot, Operation<Void> original) {
+        ArmorFade.current = ArmorFade.ofState(state);
+        if (ArmorFade.current > 0) original.call(pose, collector, light, state, yRot, xRot);
+        ArmorFade.current = 1;
+    }
+    //?} else if >=1.21.1 {
+    /*@WrapMethod(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V")
+    private void armortweaks$fade(PoseStack pose, MultiBufferSource buffers, int light, LivingEntity entity, float a, float b, float c, float d, float e, float f, Operation<Void> original) {
+        ArmorFade.current = ArmorFade.of(entity);
+        if (ArmorFade.current > 0) original.call(pose, buffers, light, entity, a, b, c, d, e, f);
+        ArmorFade.current = 1;
+    }
+
+    @WrapOperation(method = "renderModel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderType;armorCutoutNoCull(Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/renderer/RenderType;"))
+    private RenderType armortweaks$translucentArmor(ResourceLocation texture, Operation<RenderType> original) {
+        return ArmorFade.current < 1 ? RenderType.entityTranslucent(texture) : original.call(texture);
+    }
+
+    @ModifyVariable(method = "renderModel", at = @At("HEAD"), argsOnly = true, ordinal = 1)
+    private int armortweaks$fadeArmor(int color) {
+        return ArmorFade.tint(color);
+    }
+
+    @WrapOperation(method = "renderTrim", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/Sheets;armorTrimsSheet(Z)Lnet/minecraft/client/renderer/RenderType;"))
+    private RenderType armortweaks$translucentTrim(boolean decal, Operation<RenderType> original) {
+        return ArmorFade.current < 1 ? RenderType.entityTranslucent(Sheets.ARMOR_TRIMS_SHEET) : original.call(decal);
+    }
+
+    @WrapOperation(method = "renderTrim", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/HumanoidModel;renderToBuffer(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;II)V"))
+    private void armortweaks$fadeTrim(HumanoidModel<?> model, PoseStack pose, VertexConsumer buffer, int light, int overlay, Operation<Void> original) {
+        model.renderToBuffer(pose, buffer, light, overlay, ArmorFade.tint(-1));
+    }
+
+    @ModifyExpressionValue(method = "renderArmorPiece", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;hasFoil()Z"))
+    private boolean armortweaks$noGlintWhenFaded(boolean foil) {
+        return foil && ArmorFade.current == 1;
+    }
+    *///?} else {
+    /*@Shadow
+    private float alpha;
+
+    @WrapMethod(method = "render(Lnet/minecraft/entity/living/LivingEntity;FFFFFFF)V")
+    private void armortweaks$fade(LivingEntity entity, float a, float b, float c, float d, float e, float f, float g, Operation<Void> original) {
+        ArmorFade.current = ArmorFade.of(entity);
+        if (ArmorFade.current == 1) {
+            original.call(entity, a, b, c, d, e, f, g);
+        } else if (ArmorFade.current > 0) {
+            alpha = ArmorFade.current;
+            GlStateManager.enableBlend();
+            GlStateManager.blendFuncSeparate(770, 771, 1, 0);
+            GlStateManager.alphaFunc(516, 0);
+            original.call(entity, a, b, c, d, e, f, g);
+            GlStateManager.alphaFunc(516, 0.1F);
+            GlStateManager.disableBlend();
+            GlStateManager.color4f(1, 1, 1, 1);
+            alpha = 1;
+        }
+        ArmorFade.current = 1;
+    }
+
+    @ModifyExpressionValue(method = "renderArmor", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;hasEnchantments()Z"))
+    private boolean armortweaks$noGlintWhenFaded(boolean enchanted) {
+        return enchanted && ArmorFade.current == 1;
+    }
+    *///?}
+}

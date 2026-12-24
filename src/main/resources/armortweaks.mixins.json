@@ -1,0 +1,15 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "mix.armortweaks.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "client": [
+        "ArmorLayerMixin",
+        "ContainerScreenMixin",${equipment_mixin}
+        "HeadLayerMixin",
+        "PlayerMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

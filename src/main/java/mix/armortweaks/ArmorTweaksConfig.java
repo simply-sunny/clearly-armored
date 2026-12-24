@@ -27,7 +27,7 @@ public final class ArmorTweaksConfig extends Config {
     public static final ArmorTweaksConfig INSTANCE = new ArmorTweaksConfig();
 
     private ArmorTweaksConfig() {
-        super("armortweaks.json", null, "Armor Tweaks", Category.VISUALS);
+        super("armortweaks.json", "assets/armortweaks/armortweaks_dark.svg", "Armor Tweaks", Category.VISUALS);
     }
 
     @Override

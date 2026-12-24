@@ -8,6 +8,7 @@
         "simply-sunny"
     ],
     "license": "MIT",
+    "icon": "assets/armortweaks/icon.png",
     "environment": "client",
     "entrypoints": {
         "client": [

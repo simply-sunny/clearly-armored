@@ -1,4 +1,8 @@
-# Armor Tweaks
+<p align="center">
+  <img src="src/main/resources/assets/armortweaks/icon.png" width="128" alt="Armor Tweaks icon">
+</p>
+
+<h1 align="center">Armor Tweaks</h1>
 
 A client-side mod that fades or hides the armor you are wearing, so your skin shows. Armor still protects you, and nobody else sees a difference.
 

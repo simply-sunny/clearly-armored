@@ -1,0 +1,57 @@
+name: Bug report
+description: Something doesn't work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [known limits](https://github.com/simply-sunny/armor-tweaks#limits) first.
+  - type: input
+    id: minecraft
+    attributes:
+      label: Minecraft version
+      placeholder: "26.4"
+    validations:
+      required: true
+  - type: input
+    id: mod-version
+    attributes:
+      label: Armor Tweaks version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: loader
+    attributes:
+      label: Loader and version
+      placeholder: "Fabric Loader 0.20.1"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Set Armor Opacity to 50
+        2. ...
+  - type: textarea
+    id: mods
+    attributes:
+      label: Mods and versions
+      description: Every mod installed, with its version. Especially shader packs and other mods that change players or armor.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or crash report
+      description: Attach `logs/latest.log` or the crash report, or paste a link.
+    validations:
+      required: true

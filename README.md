@@ -4,29 +4,31 @@
 
 <h1 align="center">Armor Tweaks</h1>
 
-A client-side mod that fades or hides the armor you are wearing, so your skin shows. Armor still protects you, and nobody else sees a difference.
-
-Minecraft 1.8.9 (Ornithe), 1.21.1, 1.21.11, 26.1, 26.2, 26.3 and 26.4 (Fabric).
+<p align="center">
+  <img src="https://img.shields.io/badge/release-coming%20soon-lightgrey" alt="Release: coming soon">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
+</p>
 
 ## Install
 
-1. Install [OneConfig](https://modrinth.com/mod/oneconfig) 1.12.1 or newer for your Minecraft version, with the mods it asks for.
-2. Put the jar for your Minecraft version in `mods`.
+Download the latest release for your Minecraft version and drop it into your `mods` folder, along with [OneConfig](https://modrinth.com/mod/oneconfig) 1.12.1 or newer and the mods it asks for:
 
-## Use
+| Minecraft | Loader | Java |
+| :--- | :---: | :---: |
+| 1.8.9 | Ornithe | 25 |
+| 1.21.1, 1.21.11 | Fabric | 21 |
+| 26.1, 26.2, 26.3, 26.4 | Fabric | 25 |
 
-Click the eye next to your player in the inventory to hide or show your armor. Everything else is in OneConfig under **Armor Tweaks**.
+## Features
 
-| Setting | Default | Notes |
-| --- | --- | --- |
-| Hide Armor | Off | Same as the eye button |
-| Armor Opacity | 100 | Percent, used while armor is shown |
-| Show Toggle in Inventory | On | The eye button |
-| Show When Hit | On | Hidden armor comes back for 5 seconds after damage |
-| Hide Heads | On | Skulls, pumpkins and other blocks on the head hide too |
-| Other Players | Off | Hides and fades armor on everyone else |
+- Eye button in the inventory that hides or shows your armor
+- Opacity slider, from solid to fully see-through
+- Hidden armor comes back for 5 seconds after you take damage
+- Skulls, pumpkins and other blocks on the head hide too
+- Works on other players' armor, if you turn it on
+- Live preview of your player in the settings
 
-A small preview of your player on the settings page shows every change as you make it. You can drag, resize or hide it.
+Only you see the difference, and armor still protects you.
 
 ## Limits
 
@@ -36,14 +38,6 @@ A small preview of your player on the settings page shows every change as you ma
 - Two faded players in line: the nearer one's armor can cover the farther one's.
 - Some shader packs still draw the shadow of faded armor.
 
-## Develop
+What are you doing here without [OneClient](https://polyfrost.org/projects/oneclient)?
 
-`./gradlew buildAndCollect` builds every version into `build/libs/`.
-
-## Credits
-
-The eye button and the 5 seconds after a hit follow Bedrock Edition's armor hiding preview.
-
-## License
-
-MIT, see [LICENSE](LICENSE).
+Having a problem? [Make an issue.](https://github.com/simply-sunny/armor-tweaks/issues/new/choose)

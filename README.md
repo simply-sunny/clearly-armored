@@ -22,10 +22,15 @@ Click the eye next to your player in the inventory to hide or show your armor. E
 | Hide Heads | On | Skulls, pumpkins and other blocks on the head hide too |
 | Other Players | Off | Hides and fades armor on everyone else |
 
+A small preview of your player on the settings page shows every change as you make it. You can drag, resize or hide it.
+
 ## Limits
 
 - Below 100% opacity the enchantment glint is not drawn.
 - Elytra always stay visible.
+- Skulls and pumpkins can hide but not fade.
+- Two faded players in line: the nearer one's armor can cover the farther one's.
+- Some shader packs still draw the shadow of faded armor.
 
 ## Develop
 

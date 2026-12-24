@@ -47,14 +47,12 @@ abstract class ArmorLayerMixin {
     //?} else if >=1.21.1 {
     /*@WrapMethod(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V")
     private void armortweaks$fade(PoseStack pose, MultiBufferSource buffers, int light, LivingEntity entity, float a, float b, float c, float d, float e, float f, Operation<Void> original) {
-        ArmorFade.current = ArmorFade.of(entity);
-        if (ArmorFade.current > 0) original.call(pose, buffers, light, entity, a, b, c, d, e, f);
-        ArmorFade.current = 1;
+        ArmorFade.draw(ArmorFade.of(entity), () -> original.call(pose, buffers, light, entity, a, b, c, d, e, f));
     }
 
     @WrapOperation(method = "renderModel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderType;armorCutoutNoCull(Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/renderer/RenderType;"))
     private RenderType armortweaks$translucentArmor(ResourceLocation texture, Operation<RenderType> original) {
-        return ArmorFade.current < 1 ? RenderType.entityTranslucent(texture) : original.call(texture);
+        return ArmorFade.current < 1 ? ArmorFade.translucent(texture) : original.call(texture);
     }
 
     @ModifyVariable(method = "renderModel", at = @At("HEAD"), argsOnly = true, ordinal = 1)
@@ -64,7 +62,7 @@ abstract class ArmorLayerMixin {
 
     @WrapOperation(method = "renderTrim", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/Sheets;armorTrimsSheet(Z)Lnet/minecraft/client/renderer/RenderType;"))
     private RenderType armortweaks$translucentTrim(boolean decal, Operation<RenderType> original) {
-        return ArmorFade.current < 1 ? RenderType.entityTranslucent(Sheets.ARMOR_TRIMS_SHEET) : original.call(decal);
+        return ArmorFade.current < 1 ? ArmorFade.translucent(Sheets.ARMOR_TRIMS_SHEET) : original.call(decal);
     }
 
     @WrapOperation(method = "renderTrim", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/HumanoidModel;renderToBuffer(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;II)V"))
@@ -86,6 +84,10 @@ abstract class ArmorLayerMixin {
         if (ArmorFade.current == 1) {
             original.call(entity, a, b, c, d, e, f, g);
         } else if (ArmorFade.current > 0) {
+            // depth first, so the far side of the armor can't show through the near side
+            GlStateManager.colorMask(false, false, false, false);
+            original.call(entity, a, b, c, d, e, f, g);
+            GlStateManager.colorMask(true, true, true, true);
             alpha = ArmorFade.current;
             GlStateManager.enableBlend();
             GlStateManager.blendFuncSeparate(770, 771, 1, 0);

@@ -1,6 +1,7 @@
 package mix.armortweaks;
 
 import org.polyfrost.oneconfig.api.config.v1.Config;
+import org.polyfrost.oneconfig.api.config.v1.Tree;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Slider;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch;
 
@@ -27,5 +28,13 @@ public final class ArmorTweaksConfig extends Config {
 
     private ArmorTweaksConfig() {
         super("armortweaks.json", null, "Armor Tweaks", Category.VISUALS);
+    }
+
+    @Override
+    protected Tree makeTree() {
+        Tree tree = super.makeTree();
+        tree.addMetadata("preview", new ArmorPreview());
+        tree.addMetadata("previewHeight", 104);
+        return tree;
     }
 }

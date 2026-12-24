@@ -13,11 +13,12 @@
 
 Download the latest release for your Minecraft version and drop it into your `mods` folder:
 
-| Minecraft | Loader | Java | Dependencies |
-| --- | --- | --- | --- |
-| 1.8.9 | Ornithe | 25 | [OneConfig](https://modrinth.com/mod/oneconfig), [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) |
-| 1.21.1, 1.21.11 | Fabric | 21 | [OneConfig](https://modrinth.com/mod/oneconfig), [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin), [Fabric API](https://modrinth.com/mod/fabric-api) |
-| 26.1–26.4.1 | Fabric | 25 | [OneConfig](https://modrinth.com/mod/oneconfig), [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin), [Fabric API](https://modrinth.com/mod/fabric-api) |
+<table>
+  <tr><th width="300">Minecraft</th><th width="130">Loader</th><th width="100">Java</th><th width="480">Dependencies</th></tr>
+  <tr><td>1.8.9</td><td>Ornithe</td><td>25</td><td><a href="https://modrinth.com/mod/oneconfig">OneConfig</a>, <a href="https://modrinth.com/mod/fabric-language-kotlin">Fabric Language Kotlin</a></td></tr>
+  <tr><td>1.21.1, 1.21.11</td><td>Fabric</td><td>21</td><td><a href="https://modrinth.com/mod/oneconfig">OneConfig</a>, <a href="https://modrinth.com/mod/fabric-language-kotlin">Fabric Language Kotlin</a>, <a href="https://modrinth.com/mod/fabric-api">Fabric API</a></td></tr>
+  <tr><td>26.1–26.4.1</td><td>Fabric</td><td>25</td><td><a href="https://modrinth.com/mod/oneconfig">OneConfig</a>, <a href="https://modrinth.com/mod/fabric-language-kotlin">Fabric Language Kotlin</a>, <a href="https://modrinth.com/mod/fabric-api">Fabric API</a></td></tr>
+</table>
 
 ## Features
 

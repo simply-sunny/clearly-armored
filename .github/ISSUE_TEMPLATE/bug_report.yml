@@ -2,10 +2,6 @@ name: Bug report
 description: Something doesn't work as expected.
 labels: [bug]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Check the [known limits](https://github.com/simply-sunny/armor-tweaks#limits) first.
   - type: input
     id: minecraft
     attributes:

@@ -47,6 +47,14 @@ client_*.log
 .claude/
 handoff-*.md
 
-# kept locally
+# local notes
 
-CHANGELOG.md
+plan.md
+plan-*.md
+HANDOFF.md
+user-facing-text.md
+
+.fabric/
+logs/
+run/
+.kotlin/

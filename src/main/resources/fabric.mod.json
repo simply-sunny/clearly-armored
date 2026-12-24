@@ -7,6 +7,10 @@
     "authors": [
         "simply-sunny"
     ],
+    "contact": {
+        "homepage": "https://github.com/simply-sunny/armor-tweaks",
+        "sources": "https://github.com/simply-sunny/armor-tweaks"
+    },
     "license": "MIT",
     "icon": "assets/armortweaks/icon.png",
     "environment": "client",

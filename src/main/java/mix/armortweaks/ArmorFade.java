@@ -9,6 +9,11 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 /*import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 *///?}
+//? if >=1.21.1 {
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+//?} else
+/*import net.minecraft.entity.living.player.PlayerEntity;*/
 
 public final class ArmorFade {
     /** Opacity of the armor being drawn right now. */
@@ -36,19 +41,44 @@ public final class ArmorFade {
     }
     *///?}
 
-    public static float of(Object entity) {
-        if (!(entity instanceof HitTimer player)) return 1;
-        if (entity != Minecraft.getInstance().player && !ArmorTweaksConfig.otherPlayers) return 1;
-        if (ArmorTweaksConfig.hideArmor && !(ArmorTweaksConfig.showWhenHit && player.armortweaks$recentlyHit())) return 0;
-        return ArmorTweaksConfig.opacity / 100;
+    public static float of(Object entity, Piece piece) {
+        return entity instanceof ArmorWearer wearer ? wearer.armortweaks$opacity(piece) : 1;
     }
 
     //? if >=1.21.11 {
-    public static float ofState(EntityRenderState state) {
+    public static float ofState(EntityRenderState state, Piece piece) {
         var level = Minecraft.getInstance().level;
-        return level != null && state instanceof AvatarRenderState avatar ? of(level.getEntity(avatar.id)) : 1;
+        return level != null && state instanceof AvatarRenderState avatar ? of(level.getEntity(avatar.id), piece) : 1;
     }
     //?}
+
+    //? if >=1.21.1 {
+    public static Piece piece(EquipmentSlot slot) {
+        return switch (slot) {
+            case HEAD -> Piece.HELMET;
+            case LEGS -> Piece.LEGGINGS;
+            case FEET -> Piece.BOOTS;
+            default -> Piece.CHESTPLATE;
+        };
+    }
+    //?}
+
+    //? if >=1.21.1 {
+    public static float work(Player player, Piece piece) {
+    //?} else
+    /*public static float work(PlayerEntity player, Piece piece) {*/
+        boolean general = (player == Minecraft.getInstance().player || ArmorTweaksConfig.otherPlayers)
+            //? if >=1.21.1
+            && piece != Piece.ELYTRA
+            && (piece != Piece.HEAD || ArmorTweaksConfig.hideHeads);
+        boolean hidden = general && ArmorTweaksConfig.hideArmor
+            && !(ArmorTweaksConfig.showWhenHit && ((ArmorWearer) player).armortweaks$recentlyHit());
+        boolean inGame = Minecraft.getInstance().player != null;
+        for (ArmorRule rule : ArmorTweaksConfig.rules) {
+            if (inGame && rule.enabled && (!hidden || rule.beatsToggle) && rule.matches(player, piece)) return rule.opacity / 100;
+        }
+        return hidden ? 0 : general ? ArmorTweaksConfig.opacity / 100 : 1;
+    }
 
     public static int tint(int argb) {
         return Math.round((argb >>> 24) * current) << 24 | argb & 0xFFFFFF;

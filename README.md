@@ -27,13 +27,29 @@ Download the latest release for your Minecraft version and drop it into your `mo
 - Skulls, pumpkins and other blocks on the head hide too
 - Works on other players' armor, if you turn it on
 - Live preview of your player in the settings
+- Rules for who shows which armor, where and when: per piece, player, team, server, world, item and more
+- Elytra fading, through rules
 
 Only you see the difference, and armor still protects you.
+
+## Rules
+
+The **Rules** tab decides who shows which armor, and when. Rules are read from the top, and the first one that fits a player and a piece sets its opacity. Anything no rule covers uses the normal settings.
+
+| Tab | What you can pick |
+| --- | --- |
+| Rule | Opacity, pieces (elytra too), and whether it ignores Hide Armor |
+| Who | Me, everyone, named players, my team, other teams |
+| Where | Singleplayer, multiplayer, named servers or worlds, dimensions, scoreboard titles |
+| Armor | Enchanted, durability left, certain items |
+| When | Hit, sneaking, sprinting, on the ground, in water, on fire, riding, gliding, using an item, rain, night, health, distance, held item |
+
+A new rule covers only you, everywhere, at 0% opacity.
 
 ## Limits
 
 - Below 100% opacity the enchantment glint is not drawn.
-- Elytra always stay visible.
+- Elytra stay visible unless a rule covers them.
 - Skulls and pumpkins can hide but not fade.
 - Two faded players in line: the nearer one's armor can cover the farther one's.
 - Some shader packs still draw the shadow of faded armor.

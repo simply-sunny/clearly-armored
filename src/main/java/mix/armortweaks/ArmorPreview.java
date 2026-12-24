@@ -18,7 +18,7 @@ import net.minecraft.client.render.platform.GlStateManager;
 *///?}
 import org.polyfrost.oneconfig.api.ui.v1.platform.ConfigPreview;
 
-/** Your player next to the settings, drawn like in the inventory, so it follows the settings by itself. */
+/** Your player next to the settings, drawn like in the inventory, so it follows the settings and rules by itself. */
 final class ArmorPreview implements ConfigPreview {
     //? if >=26.4 {
     @Override

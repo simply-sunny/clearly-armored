@@ -1,7 +1,7 @@
 package mix.armortweaks.mixin;
 
 import mix.armortweaks.ArmorFade;
-import mix.armortweaks.ArmorTweaksConfig;
+import mix.armortweaks.Piece;
 //? if >=1.21.11 {
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -29,17 +29,17 @@ abstract class HeadLayerMixin {
     //? if >=1.21.11 {
     @Inject(method = "submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;FF)V", at = @At("HEAD"), cancellable = true)
     private void armortweaks$hideHead(PoseStack pose, SubmitNodeCollector collector, int light, LivingEntityRenderState state, float yRot, float xRot, CallbackInfo ci) {
-        if (ArmorTweaksConfig.hideHeads && ArmorFade.ofState(state) == 0) ci.cancel();
+        if (ArmorFade.ofState(state, Piece.HEAD) == 0) ci.cancel();
     }
     //?} else if >=1.21.1 {
     /*@Inject(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V", at = @At("HEAD"), cancellable = true)
     private void armortweaks$hideHead(PoseStack pose, MultiBufferSource buffers, int light, LivingEntity entity, float a, float b, float c, float d, float e, float f, CallbackInfo ci) {
-        if (ArmorTweaksConfig.hideHeads && ArmorFade.of(entity) == 0) ci.cancel();
+        if (ArmorFade.of(entity, Piece.HEAD) == 0) ci.cancel();
     }
     *///?} else {
     /*@Inject(method = "render(Lnet/minecraft/entity/living/LivingEntity;FFFFFFF)V", at = @At("HEAD"), cancellable = true)
     private void armortweaks$hideHead(LivingEntity entity, float a, float b, float c, float d, float e, float f, float g, CallbackInfo ci) {
-        if (ArmorTweaksConfig.hideHeads && ArmorFade.of(entity) == 0) ci.cancel();
+        if (ArmorFade.of(entity, Piece.HEAD) == 0) ci.cancel();
     }
     *///?}
 }

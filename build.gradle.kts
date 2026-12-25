@@ -81,8 +81,11 @@ tasks {
             "minecraft" to sc.properties.get<String>("mod.mc_compat"),
             "loader" to loaderversion,
             "oneconfig" to oneconfigversion,
-            // EquipmentLayerRenderer only exists since 1.21.2
-            "equipment_mixin" to if (sc.current.parsed >= "1.21.11") "\n        \"EquipmentLayerMixin\"," else "",
+            // elytra came after 1.8.9, EquipmentLayerRenderer with 1.21.2
+            "version_mixins" to buildString {
+                if (sc.current.parsed >= "1.21.11") append("\n        \"EquipmentLayerMixin\",")
+                if (!isOrnithe) append("\n        \"WingsLayerMixin\",")
+            },
         )
         inputs.properties(props)
         filesMatching(listOf("fabric.mod.json", "armortweaks.mixins.json")) { expand(props) }

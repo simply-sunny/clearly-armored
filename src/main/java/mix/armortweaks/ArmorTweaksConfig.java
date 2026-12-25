@@ -1,7 +1,11 @@
 package mix.armortweaks;
 
+import java.util.ArrayList;
+import java.util.List;
 import org.polyfrost.oneconfig.api.config.v1.Config;
+import org.polyfrost.oneconfig.api.config.v1.Property;
 import org.polyfrost.oneconfig.api.config.v1.Tree;
+import org.polyfrost.oneconfig.api.config.v1.TreeList;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Slider;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch;
 
@@ -24,6 +28,8 @@ public final class ArmorTweaksConfig extends Config {
     @Switch(title = "Other Players", description = "Hide and fade armor on other players too")
     public static boolean otherPlayers = false;
 
+    public static List<ArmorRule> rules = new ArrayList<>();
+
     public static final ArmorTweaksConfig INSTANCE = new ArmorTweaksConfig();
 
     private ArmorTweaksConfig() {
@@ -33,6 +39,13 @@ public final class ArmorTweaksConfig extends Config {
     @Override
     protected Tree makeTree() {
         Tree tree = super.makeTree();
+        Property<List<ArmorRule>> list = TreeList.property("rules", "Rules", "The first rule that fits a player and a piece decides. The General settings cover the rest",
+            () -> rules, value -> rules = value, ArmorRule::new, (rule, index) -> rule.buildTree(), ArrayList::new);
+        list.addMetadata("category", "Rules");
+        list.addMetadata("addText", "Add Rule");
+        list.addMetadata(TreeList.ENTRY_TITLE, "Rule %s");
+        list.addMetadata(TreeList.ENTRY_TOGGLE, "enabled");
+        tree.put(list);
         tree.addMetadata("preview", new ArmorPreview());
         tree.addMetadata("previewHeight", 104);
         return tree;

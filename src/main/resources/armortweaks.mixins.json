@@ -5,7 +5,7 @@
     "compatibilityLevel": "JAVA_21",
     "client": [
         "ArmorLayerMixin",
-        "ContainerScreenMixin",${equipment_mixin}
+        "ContainerScreenMixin",${version_mixins}
         "HeadLayerMixin",
         "PlayerMixin"
     ],

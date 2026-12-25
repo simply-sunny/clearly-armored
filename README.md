@@ -26,6 +26,7 @@ Download the latest release for your Minecraft version and drop it into your `mo
 - Opacity slider from solid to invisible, with optional hiding and fading for other players' armor
 - Hidden armor that comes back for 5 seconds when you get hit
 - Skulls, pumpkins, and other head blocks hidden along with armor
+- Rules for who shows which armor, where and when, including elytra fading
 
 What are you doing here without [OneClient](https://polyfrost.org/projects/oneclient)?
 

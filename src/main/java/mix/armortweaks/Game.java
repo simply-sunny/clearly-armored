@@ -57,10 +57,12 @@ final class Game {
 
     static String scoreboardTitle() {
         //? if >=1.21.1 {
-        var objective = Minecraft.getInstance().level.getScoreboard().getDisplayObjective(DisplaySlot.SIDEBAR);
+        var level = Minecraft.getInstance().level;
+        var objective = level == null ? null : level.getScoreboard().getDisplayObjective(DisplaySlot.SIDEBAR);
         return objective == null ? "" : objective.getDisplayName().getString().replaceAll("§.", "").strip();
         //?} else {
-        /*var objective = Minecraft.getInstance().world.getScoreboard().getDisplayObjective(1);
+        /*var world = Minecraft.getInstance().world;
+        var objective = world == null ? null : world.getScoreboard().getDisplayObjective(1);
         return objective == null ? "" : objective.getDisplayName().replaceAll("§.", "").strip();
         *///?}
     }

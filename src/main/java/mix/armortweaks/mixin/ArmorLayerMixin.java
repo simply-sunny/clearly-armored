@@ -30,7 +30,6 @@ import org.spongepowered.asm.mixin.injection.At;
 *///?} else {
 /*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.render.entity.layer.AbstractArmorLayer;
-import net.minecraft.client.render.platform.GlStateManager;
 import net.minecraft.entity.living.LivingEntity;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -85,25 +84,11 @@ abstract class ArmorLayerMixin {
 
     @WrapMethod(method = "renderArmor(Lnet/minecraft/entity/living/LivingEntity;FFFFFFFI)V")
     private void armortweaks$fade(LivingEntity entity, float a, float b, float c, float d, float e, float f, float g, int slot, Operation<Void> original) {
-        ArmorFade.current = ArmorFade.of(entity, Piece.values()[4 - slot]);
-        if (ArmorFade.current == 1) {
+        ArmorFade.draw(ArmorFade.of(entity, Piece.values()[4 - slot]), opacity -> {
+            alpha = opacity;
             original.call(entity, a, b, c, d, e, f, g, slot);
-        } else if (ArmorFade.current > 0) {
-            // depth first, so the far side of the armor can't show through the near side
-            GlStateManager.colorMask(false, false, false, false);
-            original.call(entity, a, b, c, d, e, f, g, slot);
-            GlStateManager.colorMask(true, true, true, true);
-            alpha = ArmorFade.current;
-            GlStateManager.enableBlend();
-            GlStateManager.blendFuncSeparate(770, 771, 1, 0);
-            GlStateManager.alphaFunc(516, 0);
-            original.call(entity, a, b, c, d, e, f, g, slot);
-            GlStateManager.alphaFunc(516, 0.1F);
-            GlStateManager.disableBlend();
-            GlStateManager.color4f(1, 1, 1, 1);
-            alpha = 1;
-        }
-        ArmorFade.current = 1;
+        });
+        alpha = 1;
     }
 
     @ModifyExpressionValue(method = "renderArmor", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;hasEnchantments()Z"))

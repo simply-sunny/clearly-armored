@@ -39,8 +39,7 @@ final class Game {
         return server == null ? "" : server.ip.replaceFirst(":\\d+$", "");
     }
 
-    /** Overworld, Nether, End or anything else, as 0 to 3. */
-    static int dimension() {
+    static Dimension dimension() {
         //? if >=1.21.11 {
         String name = Minecraft.getInstance().level.dimension().identifier().toString();
         //?} else if >=1.21.1 {
@@ -48,10 +47,10 @@ final class Game {
         *///?} else
         /*String name = Minecraft.getInstance().world.dimension.getName();*/
         return switch (name) {
-            case "minecraft:overworld", "Overworld" -> 0;
-            case "minecraft:the_nether", "Nether" -> 1;
-            case "minecraft:the_end", "The End" -> 2;
-            default -> 3;
+            case "minecraft:overworld", "Overworld" -> Dimension.OVERWORLD;
+            case "minecraft:the_nether", "Nether" -> Dimension.NETHER;
+            case "minecraft:the_end", "The End" -> Dimension.END;
+            default -> Dimension.OTHER;
         };
     }
 

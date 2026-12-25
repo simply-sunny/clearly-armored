@@ -3,6 +3,7 @@ package mix.clearlyarmored;
 import java.util.AbstractList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import net.minecraft.client.Minecraft;
 //? if >=1.21.1 {
 import net.minecraft.world.entity.player.Player;
@@ -225,7 +226,7 @@ public final class ArmorRule {
     }
 
     private boolean isListed(String name) {
-        return Arrays.stream(players).anyMatch(name::equalsIgnoreCase);
+        return typed(players).contains(plain(name));
     }
 
     private boolean isWhere() {
@@ -235,22 +236,31 @@ public final class ArmorRule {
             case MULTIPLAYER -> !Game.singleplayer();
             case ONLY -> isPlace(Game.place());
             case EXCEPT -> !isPlace(Game.place());
-        } && dimensions[Game.dimension()] && isTitle();
+        } && dimensions[Game.dimension().ordinal()] && isTitle();
     }
 
     boolean isPlace(String here) {
-        String place = here.toLowerCase();
-        for (String entry : places) {
-            String wanted = entry.strip().toLowerCase().replaceFirst(":\\d+$", "");
+        String place = plain(here);
+        for (String entry : typed(places)) {
+            String wanted = entry.replaceFirst(":\\d+$", "");
             if (place.equals(wanted) || !Game.singleplayer() && place.endsWith("." + wanted)) return true;
         }
         return false;
     }
 
     private boolean isTitle() {
-        if (titles.length == 0) return true;
-        String title = Game.scoreboardTitle().toLowerCase();
-        return Arrays.stream(titles).anyMatch(part -> title.contains(part.strip().toLowerCase()));
+        List<String> wanted = typed(titles);
+        String title = plain(Game.scoreboardTitle());
+        return wanted.isEmpty() || wanted.stream().anyMatch(title::contains);
+    }
+
+    /** The entries a player filled in. A new entry stays empty until they type, and an empty one would match everything. */
+    private static List<String> typed(String[] entries) {
+        return Arrays.stream(entries).map(ArmorRule::plain).filter(entry -> !entry.isEmpty()).toList();
+    }
+
+    private static String plain(String text) {
+        return text.strip().toLowerCase(Locale.ROOT);
     }
 
     //? if >=1.21.1 {

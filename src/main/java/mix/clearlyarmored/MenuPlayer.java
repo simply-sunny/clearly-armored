@@ -218,10 +218,7 @@ final class MenuPlayer {
     }
 
     private static void armor(int layer, List<ModelPart> parts) {
-        ArmorFade.draw(ArmorFade.general(), alpha -> {
-            GlStateManager.color4f(1, 1, 1, alpha);
-            render(new Identifier("textures/models/armor/diamond_layer_" + layer + ".png"), parts);
-        });
+        ArmorFade.draw(ArmorFade.general(), () -> render(new Identifier("textures/models/armor/diamond_layer_" + layer + ".png"), parts));
     }
 
     private static void render(Identifier texture, List<ModelPart> parts) {

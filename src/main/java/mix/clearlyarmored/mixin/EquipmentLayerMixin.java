@@ -19,13 +19,21 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 //? if <26.3
 /*import net.minecraft.client.renderer.Sheets;*/
+//? if <26.1
+/*import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;*/
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-@Mixin(EquipmentLayerRenderer.class)
+// After OverflowAnimations, which swaps in a solid type for hurt armor
+@Mixin(value = EquipmentLayerRenderer.class, priority = 1500)
 abstract class EquipmentLayerMixin {
+    //? if <26.1 {
+    /*@Unique
+    private static boolean clearlyarmored$hurt;
+
+    *///?}
     // Faded armor goes in at 0% first: that only fills the depth buffer, so the far side can't show through the near side.
     //? if >=26.4 {
     @WrapMethod(method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I")
@@ -35,6 +43,8 @@ abstract class EquipmentLayerMixin {
     private <S> void clearlyarmored$depthFirst(EquipmentClientInfo.LayerType type, ResourceKey<EquipmentAsset> asset, Model<? super S> model, S state, ItemStack stack, PoseStack pose, SubmitNodeCollector collector, int light, Identifier playerTexture, int outline, int order, Operation<Void> original) {
     *///?}
         float opacity = ArmorFade.current;
+        //? if <26.1
+        /*clearlyarmored$hurt = state instanceof LivingEntityRenderState living && living.hasRedOverlay;*/
         if (opacity < 1) {
             ArmorFade.current = 0;
             original.call(type, asset, model, state, stack, pose, collector, light, playerTexture, outline, 1);
@@ -84,7 +94,7 @@ abstract class EquipmentLayerMixin {
         //?} else if >=26.1 {
         /*return RenderTypes.entityTranslucentCullItemTarget(texture);
         *///?} else
-        /*return RenderTypes.itemEntityTranslucentCull(texture);*/
+        /*return clearlyarmored$hurt ? RenderTypes.entityTranslucent(texture, false) : RenderTypes.itemEntityTranslucentCull(texture); // the second can't turn red*/
     }
 }
 //?}

@@ -84,7 +84,7 @@ tasks {
             // elytra came after 1.8.9, EquipmentLayerRenderer with 1.21.2
             "version_mixins" to buildString {
                 if (sc.current.parsed >= "1.21.11") append("\n        \"EquipmentLayerMixin\",")
-                if (!isOrnithe) append("\n        \"WingsLayerMixin\",")
+                append(if (isOrnithe) "\n        \"ArgentumMixin\"," else "\n        \"WingsLayerMixin\",")
             },
         )
         inputs.properties(props)

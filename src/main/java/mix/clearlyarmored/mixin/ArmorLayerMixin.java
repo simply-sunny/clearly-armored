@@ -31,7 +31,6 @@ import org.spongepowered.asm.mixin.injection.At;
 /*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.render.entity.layer.AbstractArmorLayer;
 import net.minecraft.entity.living.LivingEntity;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 *///?}
 import org.spongepowered.asm.mixin.Mixin;
@@ -79,16 +78,9 @@ abstract class ArmorLayerMixin {
         return foil && ArmorFade.current == 1;
     }
     *///?} else {
-    /*@Shadow
-    private float alpha;
-
-    @WrapMethod(method = "renderArmor(Lnet/minecraft/entity/living/LivingEntity;FFFFFFFI)V")
+    /*@WrapMethod(method = "renderArmor(Lnet/minecraft/entity/living/LivingEntity;FFFFFFFI)V")
     private void clearlyarmored$fade(LivingEntity entity, float a, float b, float c, float d, float e, float f, float g, int slot, Operation<Void> original) {
-        ArmorFade.draw(ArmorFade.of(entity, Piece.values()[4 - slot]), opacity -> {
-            alpha = opacity;
-            original.call(entity, a, b, c, d, e, f, g, slot);
-        });
-        alpha = 1;
+        ArmorFade.draw(ArmorFade.of(entity, Piece.values()[4 - slot]), () -> original.call(entity, a, b, c, d, e, f, g, slot));
     }
 
     @ModifyExpressionValue(method = "renderArmor", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;hasEnchantments()Z"))

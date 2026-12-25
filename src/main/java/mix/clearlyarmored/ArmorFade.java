@@ -15,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 //?} else {
 /*import net.minecraft.client.render.platform.GlStateManager;
 import net.minecraft.entity.living.player.PlayerEntity;
+import org.lwjgl.opengl.GL14;
 *///?}
 
 public final class ArmorFade {
@@ -26,28 +27,34 @@ public final class ArmorFade {
 
     //? if <1.21.1 {
     /*// Draws faded armor without colour first: that only fills the depth buffer, so the far side can't show through the near side
-    public static void draw(float opacity, FloatConsumer armor) {
+    public static void draw(float opacity, Runnable armor) {
         if (opacity == 0) return;
         if (opacity < 1) {
             current = opacity;
             GlStateManager.colorMask(false, false, false, false);
-            armor.accept(1);
+            armor.run();
             GlStateManager.colorMask(true, true, true, true);
             GlStateManager.enableBlend();
-            GlStateManager.blendFuncSeparate(770, 771, 1, 0);
-            GlStateManager.alphaFunc(516, 0);
+            // The red hurt tint overwrites the armor's own alpha
+            GlStateManager.blendFuncSeparate(GL14.GL_CONSTANT_ALPHA, GL14.GL_ONE_MINUS_CONSTANT_ALPHA, 1, 0);
+            GL14.glBlendColor(0, 0, 0, opacity);
         }
-        armor.accept(opacity);
+        armor.run();
         if (opacity < 1) {
-            GlStateManager.alphaFunc(516, 0.1F);
+            GL14.glBlendColor(0, 0, 0, 0);
+            GlStateManager.blendFuncSeparate(770, 771, 1, 0);
             GlStateManager.disableBlend();
             GlStateManager.color4f(1, 1, 1, 1);
         }
         current = 1;
     }
 
-    public interface FloatConsumer {
-        void accept(float alpha);
+    public static boolean fades(Object entity) {
+        for (Piece piece : Piece.values()) {
+            float opacity = of(entity, piece);
+            if (opacity > 0 && opacity < 1) return true;
+        }
+        return false;
     }
     *///?}
 

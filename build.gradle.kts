@@ -99,3 +99,5 @@ tasks {
         into(rootProject.layout.buildDirectory.dir("libs"))
     }
 }
+
+apply(from = rootProject.file("gradle/checks.gradle"))

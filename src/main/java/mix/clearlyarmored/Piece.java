@@ -1,4 +1,4 @@
-package mix.armortweaks;
+package mix.clearlyarmored;
 
 public enum Piece {
     HELMET,

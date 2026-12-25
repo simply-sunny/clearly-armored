@@ -12,7 +12,7 @@ body:
   - type: input
     id: mod-version
     attributes:
-      label: Armor Tweaks version
+      label: Clearly Armored version
       placeholder: "1.0.0"
     validations:
       required: true

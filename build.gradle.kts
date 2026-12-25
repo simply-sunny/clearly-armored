@@ -88,7 +88,7 @@ tasks {
             },
         )
         inputs.properties(props)
-        filesMatching(listOf("fabric.mod.json", "armortweaks.mixins.json")) { expand(props) }
+        filesMatching(listOf("fabric.mod.json", "clearlyarmored.mixins.json")) { expand(props) }
     }
 
     jar {

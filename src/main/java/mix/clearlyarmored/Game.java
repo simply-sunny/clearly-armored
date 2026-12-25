@@ -1,4 +1,4 @@
-package mix.armortweaks;
+package mix.clearlyarmored;
 
 import java.util.List;
 import net.minecraft.client.Minecraft;

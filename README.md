@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="src/main/resources/assets/armortweaks/icon.png" width="128" alt="Armor Tweaks" />
+<img src="src/main/resources/assets/clearlyarmored/icon.png" width="128" alt="Clearly Armored" />
 
-# Armor Tweaks
+# Clearly Armored
 
 ![Release](https://img.shields.io/badge/release-coming%20soon-lightgrey)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -30,4 +30,4 @@ Download the latest release for your Minecraft version and drop it into your `mo
 
 What are you doing here without [OneClient](https://polyfrost.org/projects/oneclient)?
 
-Having a problem? [Make an issue.](https://github.com/simply-sunny/armor-tweaks/issues/new/choose)
+Having a problem? [Make an issue.](https://github.com/simply-sunny/clearly-armored/issues/new/choose)

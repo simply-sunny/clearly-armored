@@ -24,29 +24,29 @@ jobs:
         run: ./gradlew build --max-workers=2 -Dorg.gradle.jvmargs="-Xmx6g"
       - uses: actions/upload-artifact@v7
         with:
-          path: versions/1.8.9/build/libs/armortweaks-*[0-9].jar
+          path: versions/1.8.9/build/libs/clearlyarmored-*[0-9].jar
           archive: false
       - uses: actions/upload-artifact@v7
         with:
-          path: versions/1.21.1/build/libs/armortweaks-*[0-9].jar
+          path: versions/1.21.1/build/libs/clearlyarmored-*[0-9].jar
           archive: false
       - uses: actions/upload-artifact@v7
         with:
-          path: versions/1.21.11/build/libs/armortweaks-*[0-9].jar
+          path: versions/1.21.11/build/libs/clearlyarmored-*[0-9].jar
           archive: false
       - uses: actions/upload-artifact@v7
         with:
-          path: versions/26.1/build/libs/armortweaks-*[0-9].jar
+          path: versions/26.1/build/libs/clearlyarmored-*[0-9].jar
           archive: false
       - uses: actions/upload-artifact@v7
         with:
-          path: versions/26.2/build/libs/armortweaks-*[0-9].jar
+          path: versions/26.2/build/libs/clearlyarmored-*[0-9].jar
           archive: false
       - uses: actions/upload-artifact@v7
         with:
-          path: versions/26.3/build/libs/armortweaks-*[0-9].jar
+          path: versions/26.3/build/libs/clearlyarmored-*[0-9].jar
           archive: false
       - uses: actions/upload-artifact@v7
         with:
-          path: versions/26.4/build/libs/armortweaks-*[0-9].jar
+          path: versions/26.4/build/libs/clearlyarmored-*[0-9].jar
           archive: false

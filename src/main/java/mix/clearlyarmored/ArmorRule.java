@@ -1,4 +1,4 @@
-package mix.armortweaks;
+package mix.clearlyarmored;
 
 import java.util.AbstractList;
 import java.util.Arrays;
@@ -277,7 +277,7 @@ public final class ArmorRule {
             && riding.allows(player.isRiding())
             && isNear((float) Math.sqrt(player.squaredDistanceTo(Minecraft.getInstance().player)))
     *///?}
-            && hit.allows(((ArmorWearer) player).armortweaks$recentlyHit())
+            && hit.allows(((ArmorWearer) player).clearlyarmored$recentlyHit())
             && sprinting.allows(player.isSprinting())
             && wet.allows(player.isInWater())
             && burning.allows(player.isOnFire())

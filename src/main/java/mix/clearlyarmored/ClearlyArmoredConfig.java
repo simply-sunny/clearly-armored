@@ -1,4 +1,4 @@
-package mix.armortweaks;
+package mix.clearlyarmored;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,7 +9,7 @@ import org.polyfrost.oneconfig.api.config.v1.TreeList;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Slider;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch;
 
-public final class ArmorTweaksConfig extends Config {
+public final class ClearlyArmoredConfig extends Config {
     @Switch(title = "Hide Armor", description = "Same as the eye button in the inventory")
     public static boolean hideArmor = false;
 
@@ -30,10 +30,10 @@ public final class ArmorTweaksConfig extends Config {
 
     public static List<ArmorRule> rules = new ArrayList<>();
 
-    public static final ArmorTweaksConfig INSTANCE = new ArmorTweaksConfig();
+    public static final ClearlyArmoredConfig INSTANCE = new ClearlyArmoredConfig();
 
-    private ArmorTweaksConfig() {
-        super("armortweaks.json", "assets/armortweaks/armortweaks_dark.svg", "Armor Tweaks", Category.VISUALS);
+    private ClearlyArmoredConfig() {
+        super("clearlyarmored.json", "assets/clearlyarmored/clearlyarmored_dark.svg", "Clearly Armored", Category.VISUALS);
     }
 
     @Override

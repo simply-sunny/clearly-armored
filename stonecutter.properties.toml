@@ -1,5 +1,5 @@
-mod.id = "armortweaks"
-mod.name = "Armor Tweaks"
+mod.id = "clearlyarmored"
+mod.name = "Clearly Armored"
 mod.version = "1.0.0"
 
 deps.fabric_loader = "0.19.3"

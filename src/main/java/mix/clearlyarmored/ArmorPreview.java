@@ -1,4 +1,4 @@
-package mix.armortweaks;
+package mix.clearlyarmored;
 
 import net.minecraft.client.Minecraft;
 //? if >=26.1 {

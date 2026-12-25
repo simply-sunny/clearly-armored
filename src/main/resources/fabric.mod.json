@@ -1,26 +1,26 @@
 {
     "schemaVersion": 1,
-    "id": "armortweaks",
-    "name": "Armor Tweaks",
+    "id": "clearlyarmored",
+    "name": "Clearly Armored",
     "version": "${version}",
     "description": "Fades or hides worn armor, with a button for it in the inventory.",
     "authors": [
         "simply-sunny"
     ],
     "contact": {
-        "homepage": "https://github.com/simply-sunny/armor-tweaks",
-        "sources": "https://github.com/simply-sunny/armor-tweaks"
+        "homepage": "https://github.com/simply-sunny/clearly-armored",
+        "sources": "https://github.com/simply-sunny/clearly-armored"
     },
     "license": "MIT",
-    "icon": "assets/armortweaks/icon.png",
+    "icon": "assets/clearlyarmored/icon.png",
     "environment": "client",
     "entrypoints": {
         "client": [
-            "mix.armortweaks.ArmorTweaks"
+            "mix.clearlyarmored.ClearlyArmored"
         ]
     },
     "mixins": [
-        "armortweaks.mixins.json"
+        "clearlyarmored.mixins.json"
     ],
     "depends": {
         "minecraft": "${minecraft}",

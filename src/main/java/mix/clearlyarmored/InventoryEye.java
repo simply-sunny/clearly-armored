@@ -1,4 +1,4 @@
-package mix.armortweaks;
+package mix.clearlyarmored;
 
 import net.minecraft.client.Minecraft;
 //? if >=26.1 {
@@ -51,7 +51,7 @@ public final class InventoryEye {
 
     /** The eye in the corner of the player preview, or null on screens without one. */
     public static InventoryEye on(Object screen) {
-        if (!ArmorTweaksConfig.inventoryToggle) return null;
+        if (!ClearlyArmoredConfig.inventoryToggle) return null;
         //? if >=1.21.1 {
         if (screen instanceof InventoryScreen) return new InventoryEye(62, 10);
         if (screen instanceof CreativeModeInventoryScreen creative && creative.isInventoryOpen()) return new InventoryEye(92, 8);
@@ -67,12 +67,12 @@ public final class InventoryEye {
     }
 
     public String tooltip() {
-        return ArmorTweaksConfig.hideArmor ? "Show Armor" : "Hide Armor";
+        return ClearlyArmoredConfig.hideArmor ? "Show Armor" : "Hide Armor";
     }
 
     public void toggle() {
-        ArmorTweaksConfig.hideArmor = !ArmorTweaksConfig.hideArmor;
-        ArmorTweaksConfig.INSTANCE.save();
+        ClearlyArmoredConfig.hideArmor = !ClearlyArmoredConfig.hideArmor;
+        ClearlyArmoredConfig.INSTANCE.save();
         //? if >=26.4 {
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
         //?} else if >=1.21.1 {
@@ -87,7 +87,7 @@ public final class InventoryEye {
     /*public void draw(GuiGraphics graphics, boolean hovered) {
     *///?} else
     /*public void draw(boolean hovered) {*/
-        String[] rows = ArmorTweaksConfig.hideArmor ? CLOSED : OPEN;
+        String[] rows = ClearlyArmoredConfig.hideArmor ? CLOSED : OPEN;
         int color = hovered ? 0xFFFFFFFF : 0xFFA0A0A0;
         for (int row = 0; row < rows.length; row++) {
             for (int column = 0; column < rows[row].length(); column++) {

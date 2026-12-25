@@ -1,11 +1,11 @@
-package mix.armortweaks.mixin;
+package mix.clearlyarmored.mixin;
 
 //? if >=1.21.1 {
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.blaze3d.vertex.PoseStack;
-import mix.armortweaks.ArmorFade;
-import mix.armortweaks.Piece;
+import mix.clearlyarmored.ArmorFade;
+import mix.clearlyarmored.Piece;
 //? if >=1.21.11 {
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.WingsLayer;
@@ -31,29 +31,29 @@ import org.spongepowered.asm.mixin.Mixin;
 abstract class WingsLayerMixin {
     //? if >=1.21.11 {
     @WrapMethod(method = "submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/HumanoidRenderState;FF)V")
-    private void armortweaks$fade(PoseStack pose, SubmitNodeCollector collector, int light, HumanoidRenderState state, float yRot, float xRot, Operation<Void> original) {
+    private void clearlyarmored$fade(PoseStack pose, SubmitNodeCollector collector, int light, HumanoidRenderState state, float yRot, float xRot, Operation<Void> original) {
         ArmorFade.current = ArmorFade.ofState(state, Piece.ELYTRA);
         if (ArmorFade.current > 0) original.call(pose, collector, light, state, yRot, xRot);
         ArmorFade.current = 1;
     }
     //?} else {
     /*@WrapMethod(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V")
-    private void armortweaks$fade(PoseStack pose, MultiBufferSource buffers, int light, LivingEntity entity, float a, float b, float c, float d, float e, float f, Operation<Void> original) {
+    private void clearlyarmored$fade(PoseStack pose, MultiBufferSource buffers, int light, LivingEntity entity, float a, float b, float c, float d, float e, float f, Operation<Void> original) {
         ArmorFade.draw(ArmorFade.of(entity, Piece.ELYTRA), () -> original.call(pose, buffers, light, entity, a, b, c, d, e, f));
     }
 
     @WrapOperation(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderType;armorCutoutNoCull(Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/renderer/RenderType;"))
-    private RenderType armortweaks$translucentWings(ResourceLocation texture, Operation<RenderType> original) {
+    private RenderType clearlyarmored$translucentWings(ResourceLocation texture, Operation<RenderType> original) {
         return ArmorFade.current < 1 ? ArmorFade.translucent(texture) : original.call(texture);
     }
 
     @WrapOperation(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/ElytraModel;renderToBuffer(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;II)V"))
-    private void armortweaks$fadeWings(ElytraModel<?> model, PoseStack pose, VertexConsumer buffer, int light, int overlay, Operation<Void> original) {
+    private void clearlyarmored$fadeWings(ElytraModel<?> model, PoseStack pose, VertexConsumer buffer, int light, int overlay, Operation<Void> original) {
         model.renderToBuffer(pose, buffer, light, overlay, ArmorFade.tint(-1));
     }
 
     @ModifyExpressionValue(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;hasFoil()Z"))
-    private boolean armortweaks$noGlintWhenFaded(boolean foil) {
+    private boolean clearlyarmored$noGlintWhenFaded(boolean foil) {
         return foil && ArmorFade.current == 1;
     }
     *///?}

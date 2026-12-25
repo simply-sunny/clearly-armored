@@ -1,4 +1,4 @@
-package mix.armortweaks;
+package mix.clearlyarmored;
 
 import net.minecraft.client.Minecraft;
 //? if >=1.21.11 {
@@ -71,7 +71,7 @@ public final class ArmorFade {
     *///?}
 
     public static float of(Object entity, Piece piece) {
-        return entity instanceof ArmorWearer wearer ? wearer.armortweaks$opacity(piece) : 1;
+        return entity instanceof ArmorWearer wearer ? wearer.clearlyarmored$opacity(piece) : 1;
     }
 
     //? if >=1.21.11 {
@@ -97,22 +97,22 @@ public final class ArmorFade {
     public static float work(Player player, Piece piece) {
     //?} else
     /*public static float work(PlayerEntity player, Piece piece) {*/
-        boolean general = (player == Minecraft.getInstance().player || ArmorTweaksConfig.otherPlayers)
+        boolean general = (player == Minecraft.getInstance().player || ClearlyArmoredConfig.otherPlayers)
             //? if >=1.21.1
             && piece != Piece.ELYTRA
-            && (piece != Piece.HEAD || ArmorTweaksConfig.hideHeads);
-        boolean hidden = general && ArmorTweaksConfig.hideArmor
-            && !(ArmorTweaksConfig.showWhenHit && ((ArmorWearer) player).armortweaks$recentlyHit());
+            && (piece != Piece.HEAD || ClearlyArmoredConfig.hideHeads);
+        boolean hidden = general && ClearlyArmoredConfig.hideArmor
+            && !(ClearlyArmoredConfig.showWhenHit && ((ArmorWearer) player).clearlyarmored$recentlyHit());
         boolean inGame = Minecraft.getInstance().player != null;
-        for (ArmorRule rule : ArmorTweaksConfig.rules) {
+        for (ArmorRule rule : ClearlyArmoredConfig.rules) {
             if (inGame && rule.enabled && (!hidden || rule.beatsToggle) && rule.matches(player, piece)) return rule.opacity / 100;
         }
-        return hidden ? 0 : general ? ArmorTweaksConfig.opacity / 100 : 1;
+        return hidden ? 0 : general ? ClearlyArmoredConfig.opacity / 100 : 1;
     }
 
     /** What the General settings alone give your own armor. */
     public static float general() {
-        return ArmorTweaksConfig.hideArmor ? 0 : ArmorTweaksConfig.opacity / 100;
+        return ClearlyArmoredConfig.hideArmor ? 0 : ClearlyArmoredConfig.opacity / 100;
     }
 
     public static int tint(int argb) {

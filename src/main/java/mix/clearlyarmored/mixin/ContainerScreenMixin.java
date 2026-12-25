@@ -1,6 +1,6 @@
-package mix.armortweaks.mixin;
+package mix.clearlyarmored.mixin;
 
-import mix.armortweaks.InventoryEye;
+import mix.clearlyarmored.InventoryEye;
 //? if >=26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?} else if >=1.21.1 {
@@ -49,7 +49,7 @@ abstract class ContainerScreenMixin extends Screen {
 
     //? if >=26.4 {
     @Inject(method = "extractContents", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractLabels(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", shift = At.Shift.AFTER))
-    private void armortweaks$drawEye(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    private void clearlyarmored$drawEye(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         InventoryEye eye = InventoryEye.on(this);
         if (eye == null) return;
         double mouseX = minecraft.mouseHandler.getScaledXPos(minecraft.getWindow());
@@ -60,7 +60,7 @@ abstract class ContainerScreenMixin extends Screen {
     }
     //?} else if >=26.1 {
     /*@Inject(method = "extractContents", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractLabels(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V", shift = At.Shift.AFTER))
-    private void armortweaks$drawEye(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+    private void clearlyarmored$drawEye(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         InventoryEye eye = InventoryEye.on(this);
         if (eye == null) return;
         boolean hovered = eye.isHovered(mouseX - leftPos, mouseY - topPos);
@@ -69,7 +69,7 @@ abstract class ContainerScreenMixin extends Screen {
     }
     *///?} else if >=1.21.11 {
     /*@Inject(method = "renderContents", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderLabels(Lnet/minecraft/client/gui/GuiGraphics;II)V", shift = At.Shift.AFTER))
-    private void armortweaks$drawEye(GuiGraphics graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+    private void clearlyarmored$drawEye(GuiGraphics graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         InventoryEye eye = InventoryEye.on(this);
         if (eye == null) return;
         boolean hovered = eye.isHovered(mouseX - leftPos, mouseY - topPos);
@@ -78,7 +78,7 @@ abstract class ContainerScreenMixin extends Screen {
     }
     *///?} else if >=1.21.1 {
     /*@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderLabels(Lnet/minecraft/client/gui/GuiGraphics;II)V", shift = At.Shift.AFTER))
-    private void armortweaks$drawEye(GuiGraphics graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+    private void clearlyarmored$drawEye(GuiGraphics graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         InventoryEye eye = InventoryEye.on(this);
         if (eye == null) return;
         boolean hovered = eye.isHovered(mouseX - leftPos, mouseY - topPos);
@@ -87,7 +87,7 @@ abstract class ContainerScreenMixin extends Screen {
     }
     *///?} else {
     /*@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/game/inventory/InventoryMenuScreen;renderLabels(II)V", shift = At.Shift.AFTER))
-    private void armortweaks$drawEye(int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+    private void clearlyarmored$drawEye(int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         InventoryEye eye = InventoryEye.on(this);
         if (eye == null) return;
         boolean hovered = eye.isHovered(mouseX - x, mouseY - y);
@@ -100,23 +100,23 @@ abstract class ContainerScreenMixin extends Screen {
 
     //? if >=1.21.11 {
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
-    private void armortweaks$clickEye(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
-        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && armortweaks$click(event.x() - leftPos, event.y() - topPos)) cir.setReturnValue(true);
+    private void clearlyarmored$clickEye(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && clearlyarmored$click(event.x() - leftPos, event.y() - topPos)) cir.setReturnValue(true);
     }
     //?} else if >=1.21.1 {
     /*@Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
-    private void armortweaks$clickEye(double mouseX, double mouseY, int button, CallbackInfoReturnable<Boolean> cir) {
-        if (button == InputConstants.MOUSE_BUTTON_LEFT && armortweaks$click(mouseX - leftPos, mouseY - topPos)) cir.setReturnValue(true);
+    private void clearlyarmored$clickEye(double mouseX, double mouseY, int button, CallbackInfoReturnable<Boolean> cir) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT && clearlyarmored$click(mouseX - leftPos, mouseY - topPos)) cir.setReturnValue(true);
     }
     *///?} else {
     /*@Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
-    private void armortweaks$clickEye(int mouseX, int mouseY, int button, CallbackInfo ci) {
-        if (button == 0 && armortweaks$click(mouseX - x, mouseY - y)) ci.cancel();
+    private void clearlyarmored$clickEye(int mouseX, int mouseY, int button, CallbackInfo ci) {
+        if (button == 0 && clearlyarmored$click(mouseX - x, mouseY - y)) ci.cancel();
     }
     *///?}
 
     @Unique
-    private boolean armortweaks$click(double mouseX, double mouseY) {
+    private boolean clearlyarmored$click(double mouseX, double mouseY) {
         InventoryEye eye = InventoryEye.on(this);
         if (eye == null || !eye.isHovered(mouseX, mouseY)) return false;
         eye.toggle();
